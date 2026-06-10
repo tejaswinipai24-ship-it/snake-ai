@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake AI Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🐍</span>
+        <span class="logo-text">Snake <span class="accent">AI</span></span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">High Score</span>
+          <span class="stat-value" id="highScore">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Steps</span>
+          <span class="stat-value" id="steps">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Mode</span>
+          <span class="stat-value mode-badge" id="modeLabel">AI</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="canvas-wrapper">
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-content">
+            <h2 id="overlayTitle">Snake AI</h2>
+            <p id="overlayMsg">Watch the AI agent navigate using A* pathfinding — or take control yourself.</p>
+            <div class="overlay-buttons">
+              <button class="btn btn-primary" id="startAI">▶ Start AI Mode</button>
+              <button class="btn btn-secondary" id="startHuman">🎮 Play Yourself</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <h3 class="panel-title">Controls</h3>
+          <div class="control-group">
+            <button class="btn btn-primary full-width" id="toggleAI">⏸ Pause AI</button>
+            <button class="btn btn-secondary full-width" id="restartBtn">↺ Restart</button>
+          </div>
+          <div class="mode-toggle">
+            <span class="toggle-label">AI Agent</span>
+            <label class="switch">
+              <input type="checkbox" id="modeToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Speed</h3>
+          <div class="speed-controls">
+            <button class="speed-btn" data-speed="150">🐢</button>
+            <button class="speed-btn active" data-speed="80">🐍</button>
+            <button class="speed-btn" data-speed="30">⚡</button>
+          </div>
+          <input type="range" id="speedSlider" min="20" max="200" value="80" class="slider-range" />
+          <div class="speed-label"><span id="speedVal">80</span> ms/step</div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Agent Info</h3>
+          <div class="info-grid">
+            <div class="info-row">
+              <span class="info-key">Algorithm</span>
+              <span class="info-val">A* Search</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Path</span>
+              <span class="info-val" id="pathLen">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Status</span>
+              <span class="info-val" id="agentStatus">Idle</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Direction</span>
+              <span class="info-val" id="agentDir">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Legend</h3>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot head"></span> Head</div>
+            <div class="legend-item"><span class="legend-dot body"></span> Body</div>
+            <div class="legend-item"><span class="legend-dot food"></span> Food</div>
+            <div class="legend-item"><span class="legend-dot path"></span> AI Path</div>
+          </div>
+        </div>
+
+        <div class="panel keys-panel">
+          <h3 class="panel-title">Keyboard</h3>
+          <div class="key-grid">
+            <div class="key-row"><kbd>↑ W</kbd> Up</div>
+            <div class="key-row"><kbd>↓ S</kbd> Down</div>
+            <div class="key-row"><kbd>← A</kbd> Left</div>
+            <div class="key-row"><kbd>→ D</kbd> Right</div>
+            <div class="key-row"><kbd>Space</kbd> Pause</div>
+            <div class="key-row"><kbd>R</kbd> Restart</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="agent.js"></script>
+</body>
+</html>
